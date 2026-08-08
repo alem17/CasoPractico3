@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Hotel Los Patitos</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Hotel Los Patitos", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    @if (User.Identity.IsAuthenticated && User.IsInRole(CasoPractico1.Abstracciones.ModelosParaUI.Cuenta.RolesDelSistema.Administrador))
+                    {
+                        <li>@Html.ActionLink("Listado Habitaciones", "Index", "Habitaciones", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                    @if (User.Identity.IsAuthenticated && User.IsInRole(CasoPractico1.Abstracciones.ModelosParaUI.Cuenta.RolesDelSistema.Cliente))
+                    {
+                        <li>@Html.ActionLink("Reservas", "Index", "Reserva", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                </ul>
+                <ul class="navbar-nav">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <span class="nav-link text-light">@User.Identity.Name (@(User.IsInRole(CasoPractico1.Abstracciones.ModelosParaUI.Cuenta.RolesDelSistema.Administrador) ? "Administrador" : "Cliente"))</span>
+                        </li>
+                        <li class="nav-item">
+                            @using (Html.BeginForm("CerrarSesion", "Cuenta", FormMethod.Post, new { id = "formCerrarSesion" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link nav-link">Cerrar sesión</button>
+                            }
+                        </li>
+                    }
+                    else
+                    {
+                        <li>@Html.ActionLink("Iniciar sesión", "IniciarSesion", "Cuenta", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li>@Html.ActionLink("Registrarse", "Registrar", "Cuenta", new { area = "" }, new { @class = "nav-link" })</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Hotel Los Patitos</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

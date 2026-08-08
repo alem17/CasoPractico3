@@ -1,0 +1,61 @@
+﻿@model CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.ReservaDto
+
+@{
+    string tipo;
+    switch (Model.tipoHabitacion)
+    {
+        case 1:
+            tipo = "Junior";
+            break;
+        case 2:
+            tipo = "Superior";
+            break;
+        case 3:
+            tipo = "Suite";
+            break;
+        default:
+            tipo = "Desconocido";
+            break;
+    }
+}
+
+<dl class="row mb-0">
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.NombreDeLaPersona)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.NombreDeLaPersona)</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Telefono)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.Telefono)</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Correo)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.Correo)</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Identificacion)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.Identificacion)</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.FechaNacimiento)</dt>
+    <dd class="col-sm-7">@Model.FechaNacimiento.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.Direccion)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.Direccion)</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.id)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.id)</dd>
+
+    <dt class="col-sm-5">Tipo de Habitación</dt>
+    <dd class="col-sm-7">@tipo</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.cantHuespedes)</dt>
+    <dd class="col-sm-7">@Html.DisplayFor(m => m.cantHuespedes)</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.costoReserva)</dt>
+    <dd class="col-sm-7">@Model.costoReserva.ToString("0.00")</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.FechaInicioReserva)</dt>
+    <dd class="col-sm-7">@Model.FechaInicioReserva.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.FechaFinReserva)</dt>
+    <dd class="col-sm-7">@Model.FechaFinReserva.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-5">@Html.DisplayNameFor(m => m.FechaDeRegistro)</dt>
+    <dd class="col-sm-7">@Model.FechaDeRegistro.ToString("dd/MM/yyyy")</dd>
+</dl>

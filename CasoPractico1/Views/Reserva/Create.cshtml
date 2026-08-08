@@ -1,0 +1,152 @@
+﻿@model CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.ReservaAdministrativaDto
+
+@{
+    ViewBag.Title = "Crear Reserva";
+}
+
+<h2>Crear Reserva</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.Mensaje</div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NombreDeLaPersona, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.NombreDeLaPersona, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NombreDeLaPersona, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Identificacion, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Identificacion, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Identificacion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Telefono, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    
+        <div class="form-group">
+            @Html.LabelFor(model => model.Correo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", type = "email" })
+                @Html.ValidationMessageFor(model => model.Correo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+     
+        <div class="form-group">
+            @Html.LabelFor(model => model.FechaNacimiento, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", type = "date", max = DateTime.Now.ToString("yyyy-MM-dd") })
+                @Html.ValidationMessageFor(model => model.FechaNacimiento, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+ 
+        <div class="form-group">
+            @Html.LabelFor(model => model.Direccion, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Direccion, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+ 
+        <div class="form-group">
+            @Html.LabelFor(model => model.FechaInicioReserva, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.FechaInicioReserva, new { @class = "form-control", type = "date", id = "FechaInicioReserva", min = DateTime.Now.ToString("yyyy-MM-dd") })
+                @Html.ValidationMessageFor(model => model.FechaInicioReserva, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    
+        <div class="form-group">
+            @Html.LabelFor(model => model.FechaFinReserva, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.FechaFinReserva, new { @class = "form-control", type = "date", id = "FechaFinReserva", min = DateTime.Now.ToString("yyyy-MM-dd") })
+                @Html.ValidationMessageFor(model => model.FechaFinReserva, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    
+        <div class="form-group">
+            @Html.LabelFor(model => model.MontoTotal, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.MontoTotal,
+                    new
+                    {
+                        @class = "form-control",
+                        type = "number",
+                        step = "0.01",
+                        min = "0",
+                        @readonly = "readonly",
+                        id = "MontoTotal",
+                        value = (Model.CostoDeLimpieza + Model.CostoDeReserva).ToString("0.00")
+                    })
+                @Html.ValidationMessageFor(model => model.MontoTotal, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+     
+        @Html.HiddenFor(model => model.CostoDeReserva, new { id = "CostoDeReserva" })
+        @Html.HiddenFor(model => model.CostoDeLimpieza, new { id = "CostoDeLimpieza" })
+        @Html.HiddenFor(model => model.IdHabitacion)
+
+ 
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Volver a la lista", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function calcularMontoTotal() {
+            const inicio = new Date($('#FechaInicioReserva').val());
+            const fin = new Date($('#FechaFinReserva').val());
+            const costoReserva = parseFloat($('#CostoDeReserva').val()) || 0;
+            const costoLimpieza = parseFloat($('#CostoDeLimpieza').val()) || 0;
+
+            if (!isNaN(inicio) && !isNaN(fin) && fin > inicio) {
+                const diffTime = Math.abs(fin - inicio);
+                const dias = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const total = (dias * costoReserva) + costoLimpieza;
+                $('#MontoTotal').val(total.toFixed(2));
+            } else {
+                $('#MontoTotal').val((costoReserva + costoLimpieza).toFixed(2));
+            }
+        }
+
+        $('#FechaInicioReserva, #FechaFinReserva').on('change', calcularMontoTotal);
+        $(document).ready(calcularMontoTotal);
+    </script>
+}

@@ -1,0 +1,81 @@
+﻿@model IEnumerable<CasoPractico1.Abstracciones.ModelosParaUI.Habitaciones.HabitacionesDto>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Listado de Habitaciones</h2>
+
+<p>
+    @Html.ActionLink("Create", "Create") 
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle text-center">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.id)</th>
+                <th>@Html.DisplayNameFor(model => model.codigo)</th>
+                <th>@Html.DisplayNameFor(model => model.nombre)</th>
+                <th>@Html.DisplayNameFor(model => model.ubicacion)</th>
+                <th>@Html.DisplayNameFor(model => model.cantHuespedes)</th>
+                <th>@Html.DisplayNameFor(model => model.cantCamas)</th>
+                <th>@Html.DisplayNameFor(model => model.cantBanos)</th>
+                <th>@Html.DisplayNameFor(model => model.responsableLimpieza)</th>
+                <th>@Html.DisplayNameFor(model => model.costoLimpieza)</th>
+                <th>@Html.DisplayNameFor(model => model.costoReserva)</th>
+                <th>@Html.DisplayNameFor(model => model.tipoHabitacion)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaDeRegistro)</th>
+                <th>@Html.DisplayNameFor(model => model.fechaDeModificacion)</th>
+                <th>@Html.DisplayNameFor(model => model.estado)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.codigo)</td>
+                    <td>@Html.DisplayFor(modelItem => item.nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ubicacion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.cantHuespedes)</td>
+                    <td>@Html.DisplayFor(modelItem => item.cantCamas)</td>
+                    <td>@Html.DisplayFor(modelItem => item.cantBanos)</td>
+                    <td>@Html.DisplayFor(modelItem => item.responsableLimpieza)</td>
+                    <td>@Html.DisplayFor(modelItem => item.costoLimpieza)</td>
+                    <td>@Html.DisplayFor(modelItem => item.costoReserva)</td>
+                    <td>
+                        @{
+                            string tipo = "";
+                            switch (item.tipoHabitacion)
+                            {
+                                case 1:
+                                    tipo = "Junior";
+                                    break;
+                                case 2:
+                                    tipo = "Superior";
+                                    break;
+                                case 3:
+                                    tipo = "Suite";
+                                    break;
+                                default:
+                                    tipo = "Desconocido";
+                                    break;
+                            }
+                        }
+                        @tipo
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaDeRegistro)</td>
+                    <td>@Html.DisplayFor(modelItem => item.fechaDeModificacion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.estado)</td>
+                    <td>
+                        @Html.ActionLink("Editar", "Edit", new { idDelaHabitacionABuscar = item.id }, new { @class = "btn btn-sm btn-warning" })
+                        <br>
+                        @Html.ActionLink("Reservas", "Details", new { Id_Habitacion = item.id }, new { @class = "btn btn-sm btn-primary" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A6DCEC80-ED1E-48FB-9115-7DAFBB2A4FB7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CasoPractico1_AaronAguilera.Abstracciones</RootNamespace>
+    <AssemblyName>CasoPractico1_AaronAguilera.Abstracciones</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccesoADatos\Habitaciones\AgregarHabitacion\IAgregarHabitacionAD.cs" />
+    <Compile Include="AccesoADatos\Habitaciones\EditarHabitacion\IEditarHabitacionAD.cs" />
+    <Compile Include="AccesoADatos\Habitaciones\EliminarHabitacion\IEliminarHabitacion.cs" />
+    <Compile Include="AccesoADatos\Habitaciones\HabitacionPorId\IHabitacionPorIdAD.cs" />
+    <Compile Include="AccesoADatos\Habitaciones\ListadoHabitacion\IListadoHabitacionAD.cs" />
+    <Compile Include="AccesoADatos\Habitaciones\ListarReservaPorHabitacion\IListarReservaPorHabitacionAD.cs" />
+    <Compile Include="AccesoADatos\Reserva\AgregarReserva\IAgregarReservaAD.cs" />
+    <Compile Include="AccesoADatos\Reserva\ListarReservaPorId\IListarReservaPorIdAD.cs" />
+    <Compile Include="AccesoADatos\Reserva\ListarReserva\IListarReservaAD.cs" />
+    <Compile Include="LogicaDeNegocios\General\GestionDeFechas\IFecha.cs" />
+    <Compile Include="LogicaDeNegocios\Habitaciones\AgregarHabitacon\IAgregarHabitacionLN.cs" />
+    <Compile Include="LogicaDeNegocios\Habitaciones\EditarHabitacion\IEditarHabitacionLN.cs" />
+    <Compile Include="LogicaDeNegocios\Habitaciones\EliminarHabitacion\IEliminarHabitacionLN.cs" />
+    <Compile Include="LogicaDeNegocios\Habitaciones\HabitacionPorId\IHabitacionPorIdLN.cs" />
+    <Compile Include="LogicaDeNegocios\Habitaciones\ListadoHabitacion\IListadoHabitacionLN.cs" />
+    <Compile Include="LogicaDeNegocios\Habitaciones\ListarReservaPorHabitacion\IListarReservaPorHabitacionLN.cs" />
+    <Compile Include="LogicaDeNegocios\Reserva\AgregarReserva\IAgregarReservaLN.cs" />
+    <Compile Include="LogicaDeNegocios\Reserva\ListarReservaPorId\IListarReservaPorIdLN.cs" />
+    <Compile Include="LogicaDeNegocios\Reserva\ListarReserva\IListarReservaLN.cs" />
+    <Compile Include="ModelosParaUI\Cuenta\IniciarSesionDto.cs" />
+    <Compile Include="ModelosParaUI\Cuenta\RegistrarUsuarioDto.cs" />
+    <Compile Include="ModelosParaUI\Cuenta\RolesDelSistema.cs" />
+    <Compile Include="ModelosParaUI\Habitaciones\HabitacionesDto.cs" />
+    <Compile Include="ModelosParaUI\Habitaciones\ReservaAdministrativaDto.cs" />
+    <Compile Include="ModelosParaUI\Habitaciones\ReservaDto.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

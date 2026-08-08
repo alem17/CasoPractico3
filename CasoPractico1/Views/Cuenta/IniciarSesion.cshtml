@@ -1,0 +1,51 @@
+﻿@model CasoPractico1.Abstracciones.ModelosParaUI.Cuenta.IniciarSesionDto
+
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Iniciar sesión</h2>
+        <hr />
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            </div>
+        }
+
+        @using (Html.BeginForm("IniciarSesion", "Cuenta", new { urlDeRetorno = ViewBag.UrlDeRetorno as string }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Correo, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.Correo, new { @class = "form-control", autofocus = "autofocus" })
+                @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Contrasena, new { @class = "control-label" })
+                @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group form-check">
+                @Html.CheckBoxFor(m => m.Recuerdame, new { @class = "form-check-input" })
+                @Html.LabelFor(m => m.Recuerdame, new { @class = "form-check-label" })
+            </div>
+
+            <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+        }
+
+        <p class="mt-3">
+            ¿No tiene una cuenta? @Html.ActionLink("Regístrese aquí", "Registrar", "Cuenta")
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
